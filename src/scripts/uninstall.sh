@@ -262,11 +262,11 @@ if [ "$PURGE" = "1" ]; then
         remove_path "$f"
     done
     if [ -n "${HOME:-}" ]; then
-        for d in "$HOME/.config/zeltro-gui" "$HOME/Library/Application Support/zeltro-gui" \
+        for d in "$HOME/.config/zeltro-gui" \
                  "$HOME/.zeltro" "$HOME/.cache/zeltro"; do
             remove_path "$d"
         done
-        # The browser opener Zeltro adds inside WSL (zeltro_wsl_browser_shim).
+        # The browser opener older Zeltro versions added inside WSL.
         grep -q "Zeltro WSL browser opener" "$HOME/.local/bin/xdg-open" 2>/dev/null && remove_path "$HOME/.local/bin/xdg-open"
     fi
     echo-return

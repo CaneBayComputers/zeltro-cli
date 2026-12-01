@@ -408,12 +408,8 @@ if [ -z "$PROJECT_NAME" ]; then
 fi
 
 
-# Convert to lowercase, replace spaces with dashes, and remove non-alphanumeric characters (macOS-compatible)
-if [[ "$OSTYPE" == "darwin"* ]]; then
-    PROJECT_NAME=$(echo "$PROJECT_NAME" | LC_ALL=C tr '[:upper:]' '[:lower:]' | LC_ALL=C tr ' ' '-' | LC_ALL=C tr -cd 'a-z0-9-_')
-else
-    PROJECT_NAME=$(echo "$PROJECT_NAME" | tr '[:upper:]' '[:lower:]' | tr ' ' '-' | tr -cd 'a-z0-9-_')
-fi
+# Convert to lowercase, replace spaces with dashes, and remove non-alphanumeric characters
+PROJECT_NAME=$(echo "$PROJECT_NAME" | tr '[:upper:]' '[:lower:]' | tr ' ' '-' | tr -cd 'a-z0-9-_')
 
 # Check for duplicate project names
 while [ -d "$PROJECTS_DIR/$PROJECT_NAME" ]; do
@@ -426,12 +422,8 @@ while [ -d "$PROJECTS_DIR/$PROJECT_NAME" ]; do
         if [ -z "$NEW_PROJECT_NAME" ]; then
             error "Project name cannot be empty!"
         fi
-        # Cleanse the new name (macOS-compatible)
-        if [[ "$OSTYPE" == "darwin"* ]]; then
-            PROJECT_NAME=$(echo "$NEW_PROJECT_NAME" | LC_ALL=C tr '[:upper:]' '[:lower:]' | LC_ALL=C tr ' ' '-' | LC_ALL=C tr -cd 'a-z0-9-_')
-        else
-            PROJECT_NAME=$(echo "$NEW_PROJECT_NAME" | tr '[:upper:]' '[:lower:]' | tr ' ' '-' | tr -cd 'a-z0-9-_')
-        fi
+        # Cleanse the new name
+        PROJECT_NAME=$(echo "$NEW_PROJECT_NAME" | tr '[:upper:]' '[:lower:]' | tr ' ' '-' | tr -cd 'a-z0-9-_')
     fi
 done
 

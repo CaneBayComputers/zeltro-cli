@@ -38,14 +38,9 @@ _install_localize_service_names() {
 # exist on a minimal Arch install). Empty when it cannot be determined.
 _install_lan_ip() {
     local ip=""
-    if [[ "$OSTYPE" == "darwin"* ]]; then
-        ip=$(route get default 2>/dev/null | grep interface | awk '{print $2}' \
-             | xargs ifconfig 2>/dev/null | grep 'inet ' | grep -v '127.0.0.1' | awk '{print $2}' | head -1)
-    else
-        ip=$(ip -4 route get 1.1.1.1 2>/dev/null \
-             | awk '{for (i = 1; i < NF; i++) if ($i == "src") { print $(i+1); exit }}')
-        [ -n "$ip" ] || ip=$(ip -4 -o addr show scope global 2>/dev/null | awk '{print $4}' | cut -d/ -f1 | head -1)
-    fi
+    ip=$(ip -4 route get 1.1.1.1 2>/dev/null \
+         | awk '{for (i = 1; i < NF; i++) if ($i == "src") { print $(i+1); exit }}')
+    [ -n "$ip" ] || ip=$(ip -4 -o addr show scope global 2>/dev/null | awk '{print $4}' | cut -d/ -f1 | head -1)
     printf '%s' "$ip"
 }
 
