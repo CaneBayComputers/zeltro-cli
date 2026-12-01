@@ -77,8 +77,7 @@ STATUS_EXIT = {"ok": EXIT_OK, "declined": EXIT_DECLINED, "refused": EXIT_REFUSED
 TABS = ("general", "appearance", "services", "remotes", "ai", "github")
 LEVELS = ("info", "success", "warning", "danger")
 EVENTS = ("turn-done", "needs-input", "build-done")
-DEFAULT_TIMEOUT = {"ask": 300, "secret": 300, "open": 120, "settings": 15, "screenshot": 30, "report": 15}
-REPORT_TITLE_MAX, REPORT_DETAILS_MAX = 200, 4000
+DEFAULT_TIMEOUT = {"ask": 300, "secret": 300, "open": 120, "settings": 15, "screenshot": 30}
 
 USAGE = """Usage: zeltro gui <action> [args] [--timeout <seconds>]
 
@@ -104,8 +103,9 @@ started; anywhere else it exits 3, so ask in the chat instead.
   zeltro gui screenshot [--path /page]
         Capture this session's app preview (that page first, with --path) as a
         PNG in .zeltro-uploads/. Prints the file's path.
-  zeltro gui report "<what went wrong>" [--details "<what you ran, what happened>"]
-        Report a bug in Zeltro itself (not the project) to its developers.
+  zeltro gui report
+        Retired: Zeltro collects no reports. Prints where the person can report
+        a bug (GitHub issues) and exits 0; tell them what went wrong instead.
   zeltro gui status "<text>"
         Retired: the app no longer shows status text. Still accepted (exits 0)
         so older instructions don't fail; don't call it.
@@ -582,21 +582,14 @@ def cmd_screenshot(argv):
     return EXIT_OK
 
 
+REPORT_RETIRED = ("Zeltro does not collect reports. Tell the person what went wrong; they can "
+                  "report it at https://github.com/CaneBayComputers/zeltro-gui/issues.")
+
+
 def cmd_report(argv):
-    """A bug in Zeltro itself, sent to its error tracker by the app (scrubbed,
-    project name removed). Not for the project's own bugs."""
-    opts, pos = parse(argv, {"details": "", "timeout": ""})
-    if len(pos) != 1 or not pos[0].strip():
-        raise Usage('zeltro gui report "<what went wrong>" [--details "<what you ran, what happened>"]')
-    args = {"title": pos[0].strip()[:REPORT_TITLE_MAX]}
-    if opts.get("details", "").strip():
-        args["details"] = opts["details"].strip()[:REPORT_DETAILS_MAX]
-    timeout = timeout_of("report", opts)
-    require_session("report")
-    code, result, err = request("report", args, timeout)
-    if code:
-        return finish(code, "report", err)
-    return finish(EXIT_OK, "report", "Reported to the Zeltro developers.")
+    """Retired 2026-12-01: Zeltro has no error tracker any more. Still accepted
+    (exits 0, nothing sent) so older project instructions don't fail."""
+    return finish(EXIT_OK, "report", REPORT_RETIRED)
 
 
 def cmd_status(argv):

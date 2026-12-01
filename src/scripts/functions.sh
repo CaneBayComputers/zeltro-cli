@@ -2622,9 +2622,9 @@ appearing in the chat. After changing what the user sees, run
 `zeltro gui preview` (or `--path /that/page`) to refresh their preview.
 To check a visible change, `zeltro gui screenshot [--path /page]` saves a PNG
 of the preview and prints its path (pages behind a login you don't have can't
-be captured). If Zeltro itself misbehaves, report it with
-`zeltro gui report "<title>" --details "<what you ran, what happened>"`, never
-including the user's code, file contents, secrets or personal data. Exit 3
+be captured). If Zeltro itself misbehaves, tell the person what you ran and
+what happened; they can report it at
+https://github.com/CaneBayComputers/zeltro-gui/issues. Exit 3
 means the app isn't available, so say it in the chat instead. See
 `zeltro gui --help`.
 
