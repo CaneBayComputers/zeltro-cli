@@ -116,10 +116,6 @@ Two different mechanisms, and it is worth keeping them apart:
 | The machine running Zeltro | `http://10.x.x.219` | The container's own IP. No port — nothing else is on that address. |
 | Another device on the LAN | `http://192.168.1.20:219` | This machine's IP plus the project's published port, which is the last number of its container IP. |
 
-On macOS, Docker Desktop runs containers inside a virtual machine and cannot route traffic to container IPs from the host, so `zeltro status` prints `http://localhost:<port>` as the local address instead.
-
-On Windows, Zeltro runs inside WSL2. The local address works from inside WSL. From a Windows browser, use the LAN address, which is the WSL VM's IP and changes when WSL restarts.
-
 {: .note }
 > Zeltro does **not** write to `/etc/hosts`, so `http://my-api/` does not work in a browser on the host. Use the addresses `zeltro status` prints. Earlier versions added a host entry for every project; that is gone, and creating or starting a project no longer needs sudo for it.
 

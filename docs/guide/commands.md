@@ -110,7 +110,7 @@ Commands marked *(project dir)* must be run from inside a project directory.
 | `zeltro disable <project>` | Stop and park a project: skipped by `up-all`, refused by `up`, hidden in the GUI. Nothing is deleted |
 | `zeltro enable <project>` | Re-enable a disabled project |
 
-`zeltro status` prints addresses you can open from the host: `http://<container-ip>` locally (or `http://localhost:<port>` on macOS) and `http://<host-lan-ip>:<port>` from the LAN. `http://<project>/` does **not** work from the host — project names resolve only inside containers. There is no `zeltro ps`.
+`zeltro status` prints addresses you can open from the host: `http://<container-ip>` locally and `http://<host-lan-ip>:<port>` from the LAN. `http://<project>/` does **not** work from the host — project names resolve only inside containers. There is no `zeltro ps`.
 
 ### ⚙️ System Management
 
@@ -543,7 +543,7 @@ They mean different things, and one of them is easy to misuse:
 | Field | Meaning |
 |---|---|
 | `external_port` | The published port. **The only portable field** — a port is the same number no matter where you ask from. |
-| `local_url` | The address that works on the machine running Zeltro: the container's IP (`http://10.x.x.219`), or `http://localhost:<port>` where Docker keeps containers in a VM, as on macOS and Windows. |
+| `local_url` | The address that works on the machine running Zeltro: the container's IP (`http://10.x.x.219`), or `http://localhost:<port>` if that IP can't be read. |
 | `lan_url` | The host's own view of itself: its LAN address and the published port. |
 | `metadata` | Display metadata from the project's `x-metadata` block; `{}` when it has none. |
 
@@ -750,7 +750,7 @@ Each project gets:
 
 ### Platform-Specific Uninstall
 
-#### 🐧 Linux and 🍎 macOS
+#### 🐧 Linux
 ```bash
 # 1. Remove Zeltro's containers, volumes and networks, and the CLI itself
 #    (/usr/local/bin/zeltro and /usr/local/share/zeltro-cli)
@@ -776,7 +776,7 @@ If you installed the `.deb` package, run `zeltro uninstall` and then `sudo apt r
 - ✅ Your project source code and files
 - ✅ `/etc/zeltro-cli` configuration (a reinstall picks it up)
 - ✅ Other non-Zeltro Docker containers and images
-- ✅ Docker Desktop/Engine itself
+- ✅ Docker itself
 
 See [Uninstall Options](#uninstall-options) for flags.
 

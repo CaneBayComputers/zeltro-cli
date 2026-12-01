@@ -107,7 +107,6 @@ How a profile reaches each agent:
 - **cline:** its "Try ClinePass" ad over the first interactive screen is marked shown (`shown["cline-cli-cline-pass-intro"]` in `cli-notices.json`). Its sign-in screen appears only when no provider is set up, which is how a subscription user signs in, so it stays.
 - **agy:** nothing is pre-answered. Its first interactive start (1.4.7) asks for the login method (Google OAuth or a Google Cloud project), shows the OAuth link and asks for the code from antigravity.google, then asks for a color scheme, then shows "Terms of Service & Data Use" with Google's data-sharing box ticked by default. That's the user's consent to give, so the screen is left to them. Headless runs (`-p`, used by `create`) skip it.
 - **Folder trust** ("Is this a project you created or one you trust?", "Do you trust the files in this folder?", Codex's "Trust this folder?") is answered for projects Zeltro itself creates (`new`, `install`, `create`): Claude's `projects[DIR].hasTrustDialogAccepted`, Gemini's `trustedFolders.json`, agy's `trustedWorkspaces` and Codex's `trust_level = "trusted"`. A clone keeps the question, since a cloned repo can carry hooks and MCP servers. Zeltro remembers the folders it trusted (`~/.zeltro/trusted-projects`), and `zeltro ai` / `zeltro resume` trust them for any agent installed since; a project from before that list counts when an agent's own config already trusts it.
-- **Browser inside WSL.** WSL has no `xdg-open`, so an agent's browser sign-in (agy) opened nothing. When there's no `xdg-open` or `wslview`, Zeltro adds a small `~/.local/bin/xdg-open` that hands http(s) links to Windows' default browser (through PowerShell's `Start-Process`), when it installs or starts an agent. `zeltro uninstall --purge` removes it.
 - `ZELTRO_NO_AGENT_FIRSTRUN=1` skips all of it.
 
 The commands:
@@ -167,7 +166,7 @@ A folder project is a folder plus an AI session: no container, framework, databa
   - The folder candidate is first when it's recommended, otherwise last.
   - It appears only when the idea isn't something served on the web.
   - Choosing it creates the folder project, saves the idea, and opens the agent seeded with a folder-specific build prompt. The JSON result has `"kind":"folder"`.
-- **Remote hosts.** Everything above works over SSH and WSL like any other command; for `add`, the path is on that host.
+- **Remote hosts.** Everything above works over SSH like any other command; for `add`, the path is on that host.
 
 ### Renaming a project
 
@@ -277,7 +276,7 @@ When writing a custom compose: give the entry-point service a static IP in `.100
 ### How a project is reached
 
 - **Container → container, by name.** Docker's embedded DNS resolves container names automatically as long as both ends are on the network. Frameworks inside a project container can `psql -h zeltro-postgres` or `fetch('http://other-project/')` without any extra config.
-- **Host or LAN → project, by address.** `zeltro status <project>` prints a local address (the container IP, e.g. `http://10.x.x.219`, or `http://localhost:<port>` on macOS/Windows where Docker runs in a VM) and a LAN address (`http://<machine-ip>:<port>`). Nothing is written to `/etc/hosts`, so `http://<project>/` does not work from the host.
+- **Host or LAN → project, by address.** `zeltro status <project>` prints a local address (the container IP, e.g. `http://10.x.x.219`) and a LAN address (`http://<machine-ip>:<port>`). Nothing is written to `/etc/hosts`, so `http://<project>/` does not work from the host.
 
 ---
 

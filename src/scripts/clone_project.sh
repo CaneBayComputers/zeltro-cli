@@ -340,12 +340,8 @@ echo-return
 echo-white "Repository: $REPOSITORY"
 echo-white "Project Name: $PROJECT_NAME"
 
-# Convert to lowercase, replace spaces with dashes, and remove non-alphanumeric characters (macOS-compatible)
-if [[ "$OSTYPE" == "darwin"* ]]; then
-    PROJECT_NAME=$(echo "$PROJECT_NAME" | LC_ALL=C tr '[:upper:]' '[:lower:]' | LC_ALL=C tr ' ' '-' | LC_ALL=C tr -cd 'a-z0-9-_')
-else
-    PROJECT_NAME=$(echo "$PROJECT_NAME" | tr '[:upper:]' '[:lower:]' | tr ' ' '-' | tr -cd 'a-z0-9-_')
-fi
+# Convert to lowercase, replace spaces with dashes, and remove non-alphanumeric characters
+PROJECT_NAME=$(echo "$PROJECT_NAME" | tr '[:upper:]' '[:lower:]' | tr ' ' '-' | tr -cd 'a-z0-9-_')
 
 # Navigate to the configured projects directory (from pre_check)
 cd "$PROJECTS_DIR_PATH"
@@ -406,11 +402,7 @@ if [[ "$FORK_USED" -eq 1 ]]; then
             
             # Base remote name on original repo slug (e.g., some-project)
             ORIGINAL_REMOTE_NAME=$(basename -s .git "$REPOSITORY")
-            if [[ "$OSTYPE" == "darwin"* ]]; then
-                ORIGINAL_REMOTE_NAME=$(echo "$ORIGINAL_REMOTE_NAME" | LC_ALL=C tr '[:upper:]' '[:lower:]' | LC_ALL=C tr ' ' '-' | LC_ALL=C tr -cd 'a-z0-9-_.')
-            else
-                ORIGINAL_REMOTE_NAME=$(echo "$ORIGINAL_REMOTE_NAME" | tr '[:upper:]' '[:lower:]' | tr ' ' '-' | tr -cd 'a-z0-9-_.')
-            fi
+            ORIGINAL_REMOTE_NAME=$(echo "$ORIGINAL_REMOTE_NAME" | tr '[:upper:]' '[:lower:]' | tr ' ' '-' | tr -cd 'a-z0-9-_.')
             if [ -z "$ORIGINAL_REMOTE_NAME" ]; then
                 ORIGINAL_REMOTE_NAME="upstream"
             fi

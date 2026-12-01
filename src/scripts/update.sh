@@ -138,9 +138,7 @@ if [[ "$FULL_UPDATE" == "1" ]]; then
     INSTALL_SCRIPT=""
 
     # Detect platform to choose the correct installer
-    if [[ "$OSTYPE" == "darwin"* ]]; then
-        INSTALL_SCRIPT="install-mac.sh"
-    elif [[ -f /etc/os-release ]]; then
+    if [[ -f /etc/os-release ]]; then
         # shellcheck disable=SC1091
         . /etc/os-release
         case "$ID" in

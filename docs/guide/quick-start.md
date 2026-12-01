@@ -113,7 +113,7 @@ zeltro stop-services      # stop the shared services too
 
 To open a project, run `zeltro status my-project`. It prints two addresses:
 
-- **LOCAL ACCESS**, for a browser on this machine. On Linux this is the container's own IP, such as `http://10.x.x.x`. On macOS it is `http://localhost:<port>`.
+- **LOCAL ACCESS**, for a browser on this machine. This is the container's own IP, such as `http://10.x.x.x`.
 - **LAN ACCESS**, for other machines on your network: `http://<this-machine's-IP>:<port>`.
 
 `http://my-project/` does not work from your browser. Zeltro doesn't write `/etc/hosts`, so project names only resolve between containers.

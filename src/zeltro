@@ -34,6 +34,15 @@ if [ "$1" = "gui" ] && [ "$2" = "event" ]; then
     exit 0
 fi
 
+# Zeltro is Linux-only (since 2026-12-01). An older install on a Mac can still
+# uninstall itself; everything else stops here with a clear message.
+if [ "$(uname -s)" != "Linux" ]; then
+    case "${1:-}" in
+        uninstall|version|--version|-v) ;;
+        *) echo "Zeltro runs on Linux only. To remove this install: zeltro uninstall" >&2; exit 1 ;;
+    esac
+fi
+
 # Source functions
 source "$SCRIPT_DIR/scripts/functions.sh"
 

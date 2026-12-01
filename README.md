@@ -31,33 +31,12 @@
 
 ## Install
 
-**Linux**
-
 ```bash
 curl -fsSL https://dist.canebaycomputers.com/zeltro/cli/ubuntu | bash
 ```
 
 Swap `ubuntu` for `fedora` or `arch`. Run it as your normal user, then log out
-and back in so your user can use Docker.
-
-**macOS**
-
-```bash
-curl -fsSL https://dist.canebaycomputers.com/zeltro/cli/mac | bash
-```
-
-Installs the Xcode command line tools, Homebrew and Docker Desktop if they are
-missing. Note that Docker Desktop keeps containers inside a VM, so on macOS you
-reach a project by the port `zeltro status` prints rather than by container IP.
-
-**Windows**
-
-Zeltro is a Linux tool. On Windows, install the desktop app
-([download](https://zeltro.ai/download/windows)): its installer asks for admin
-once to turn on WSL2, and on first open the app sets up Ubuntu and Zeltro
-inside it. It can also drive a Linux or Mac machine over SSH instead. The older
-`install-windows.ps1` script, run from an administrator PowerShell, does the
-same WSL2 setup from a terminal; it will be retired.
+and back in so your user can use Docker. Zeltro runs on Linux only.
 
 Then, once:
 
@@ -65,7 +44,7 @@ Then, once:
 zeltro configure
 ```
 
-Log out and back in so Docker group access takes effect. Details and platform notes: **[Installation](https://zeltro.ai/guide/installation/)**.
+Log out and back in so Docker group access takes effect. Details: **[Installation](https://zeltro.ai/guide/installation/)**.
 
 ---
 
@@ -117,14 +96,11 @@ one command, which also installs this CLI if `zeltro` is missing:
 curl -fsSL https://dist.canebaycomputers.com/zeltro/ubuntu | bash
 ```
 
-It works on Ubuntu/Debian, Fedora/RHEL and Arch. On **Windows**,
-[download the installer](https://zeltro.ai/download/windows) (beta). The app
-drives Zeltro on machines you add under **Settings → Remotes → Hosts** (a Linux
-box, a Mac, a Pi, an EC2 instance), or inside WSL2 on the same PC, which it sets up for you.
-On a **Mac** (Apple Silicon or Intel), `curl -fsSL https://dist.canebaycomputers.com/zeltro/mac | bash`
-installs it through Homebrew. Packages are on the
+It works on Ubuntu/Debian, Fedora/RHEL and Arch. The app drives Zeltro on this
+computer and on other Linux machines you add under **Settings → Remotes →
+Hosts** (a home server, a Pi, an EC2 instance) over SSH. Packages are on the
 [releases page](https://github.com/CaneBayComputers/zeltro-releases/releases).
 
 ---
 
-Linux first; it also runs on macOS, and on Windows through the desktop app. Both the CLI and the [desktop app](https://github.com/CaneBayComputers/zeltro-gui) are free and open source under the MIT license.
+Zeltro runs on Linux. Both the CLI and the [desktop app](https://github.com/CaneBayComputers/zeltro-gui) are free and open source under the MIT license.

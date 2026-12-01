@@ -31,11 +31,7 @@ framework_scaffold() {
                 if [ -d "$PROJECT_NAME/.git" ]; then
                     cd "$PROJECT_NAME"
                     ORIGINAL_REMOTE_NAME=$(basename -s .git "$LARAVEL_REPOSITORY_URL")
-                    if [[ "$OSTYPE" == "darwin"* ]]; then
-                        ORIGINAL_REMOTE_NAME=$(echo "$ORIGINAL_REMOTE_NAME" | LC_ALL=C tr '[:upper:]' '[:lower:]' | LC_ALL=C tr ' ' '-' | LC_ALL=C tr -cd 'a-z0-9-_.')
-                    else
-                        ORIGINAL_REMOTE_NAME=$(echo "$ORIGINAL_REMOTE_NAME" | tr '[:upper:]' '[:lower:]' | tr ' ' '-' | tr -cd 'a-z0-9-_.')
-                    fi
+                    ORIGINAL_REMOTE_NAME=$(echo "$ORIGINAL_REMOTE_NAME" | tr '[:upper:]' '[:lower:]' | tr ' ' '-' | tr -cd 'a-z0-9-_.')
                     [ -z "$ORIGINAL_REMOTE_NAME" ] && ORIGINAL_REMOTE_NAME="upstream"
                     if git remote get-url upstream >/dev/null 2>&1; then
                         if ! git remote get-url "$ORIGINAL_REMOTE_NAME" >/dev/null 2>&1; then

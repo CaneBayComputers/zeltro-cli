@@ -524,7 +524,6 @@ zeltro_codex_base_args() {
 #           its settings (zeltro_agy_provider). No custom endpoint.
 # Returns 1 only when Codex can't sign in with the key.
 zeltro_agent_env() {
-    zeltro_wsl_browser_shim
     case "$1" in
         codex)
             [ -n "${AI_API_BASE:-}" ] || _export_agent_key OPENAI_API_KEY "sk-"
@@ -1563,54 +1562,32 @@ memcache-send() {
 divider() { if [[ "$JSON_OUTPUT" != "1" ]]; then echo; echo-white '==============================='; echo; fi; }
 whatismyip() { dig +short "$WHATISMYIP_DNS_NAME" @"$WHATISMYIP_DNS_SERVER" 2>/dev/null || echo "Unable to get IP"; }
 
-# Cross-platform sed function
+# sed -i in place
 zeltro-sed() {
-    if [[ "$OSTYPE" == "darwin"* ]]; then
-        sed -i '' "$@"
-    else
-        sed -i "$@"
-    fi
+    sed -i "$@"
 }
 
-# Cross-platform sed change function (handles c\ command differences)
+# Replace the line matching $1 with $2 in file $3
 zeltro-sed-change() {
     local pattern="$1"
     local replacement="$2"
     local file="$3"
     
-    # Go back to the working c\ approach but fix it properly
-    if [[ "$OSTYPE" == "darwin"* ]]; then
-        # macOS BSD sed - use printf to handle the newline properly
-        printf '%s\n' "$pattern c\\" "$replacement" | sed -i '' -f - "$file"
-    else
-        # Linux GNU sed can do it on one line
-        sed -i "$pattern c\\$replacement" "$file"
-    fi
+    sed -i "$pattern c\\$replacement" "$file"
 }
 
-# Cross-platform sudo sed function
+# sed -i in place, with sudo
 sudo-zeltro-sed() {
-    if [[ "$OSTYPE" == "darwin"* ]]; then
-        sudo sed -i '' "$@"
-    else
-        sudo sed -i "$@"
-    fi
+    sudo sed -i "$@"
 }
 
-# Cross-platform sudo sed change function
+# Replace the line matching $1 with $2 in file $3, with sudo
 sudo-zeltro-sed-change() {
     local pattern="$1"
     local replacement="$2"
     local file="$3"
     
-    # Go back to the working c\ approach but fix it properly with sudo
-    if [[ "$OSTYPE" == "darwin"* ]]; then
-        # macOS BSD sed - use printf to handle the newline properly
-        printf '%s\n' "$pattern c\\" "$replacement" | sudo sed -i '' -f - "$file"
-    else
-        # Linux GNU sed can do it on one line
-        sudo sed -i "$pattern c\\$replacement" "$file"
-    fi
+    sudo sed -i "$pattern c\\$replacement" "$file"
 }
 
 # Set KEY=VALUE in an env file, adding the line when it isn't there yet.
@@ -1850,38 +1827,6 @@ sys.exit(0 if ok else 1)
 PYTRUSTED
     fi
     zeltro_trust_project_for_agents "$dir" >/dev/null 2>&1 || true
-    return 0
-}
-
-# Inside WSL (Windows Subsystem for Linux)?
-zeltro_is_wsl() {
-    [ -n "${WSL_DISTRO_NAME:-}" ] || grep -qi microsoft /proc/sys/kernel/osrelease 2>/dev/null
-}
-
-# WSL has no xdg-open (or wslview), so an agent that signs in through the
-# browser says "your browser should open" and nothing opens: agy 1.4.7 left the
-# user to Ctrl+click the link (2026-10-24). This puts a small xdg-open in
-# ~/.local/bin that hands http(s) links to Windows' default browser, so it also
-# works when the user runs the agent themselves. Only when none exists; marked
-# so `zeltro uninstall --purge` removes it. ~/.local/bin is where agy, Claude Code and
-# aider install, so it is on the user's PATH.
-zeltro_wsl_browser_shim() {
-    zeltro_is_wsl || return 0
-    [ -n "${HOME:-}" ] || return 0
-    zeltro_host_cmd xdg-open >/dev/null || zeltro_host_cmd wslview >/dev/null && return 0
-    local f="$HOME/.local/bin/xdg-open"
-    mkdir -p "$HOME/.local/bin" 2>/dev/null || return 0
-    cat > "$f" 2>/dev/null <<'SHIM' || return 0
-#!/bin/sh
-# Zeltro WSL browser opener: hands http(s) links to Windows' default browser,
-# because WSL has no xdg-open. `zeltro uninstall --purge` removes it; delete it any time.
-case "$1" in http://*|https://*) ;; *) echo "xdg-open (Zeltro): only http(s) links are supported" >&2; exit 1 ;; esac
-ps=$(command -v powershell.exe 2>/dev/null)
-[ -n "$ps" ] || ps=/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe
-url=$(printf '%s' "$1" | sed "s/'/''/g")
-exec "$ps" -NoProfile -NonInteractive -Command "Start-Process '$url'" </dev/null >/dev/null 2>&1
-SHIM
-    chmod 755 "$f" 2>/dev/null || true
     return 0
 }
 
@@ -4852,26 +4797,13 @@ except UnicodeEncodeError:
 PYEOF
 }
 
-# Can the HOST reach container IPs directly?
-#
-# Linux: yes. Docker's bridge sits on the host's own network stack, which is
-# exactly what Zeltro's /etc/hosts entries point at, so http://<project> works.
-#
-# macOS: no, and it never will. Docker Desktop runs containers inside a VM, so a
-# container IP like 10.196.230.122 is unreachable from the host regardless of
-# what /etc/hosts says. Only published ports cross that boundary. Verified on a
-# real Mac: the container answers on http://localhost:<published-port> while its
-# own IP does not respond to ping or curl at all.
-#
-# Without this distinction `zeltro status` on a Mac reports PING: FAILED and
-# HTTP: FAILED for every project and every shared service, and calls a running
-# MariaDB "enabled but NOT RUNNING" — all true statements that add up to a
-# healthy install looking broken.
+# Can the HOST reach container IPs directly? On Linux, yes: Docker's bridge sits
+# on the host's own network stack. (It returned false on macOS, where Docker
+# Desktop keeps containers in a VM; Zeltro is Linux-only since 2026-12-01.) The
+# localhost:<published-port> fallbacks that test it still cover a project whose
+# address can't be read.
 zeltro_host_reaches_containers() {
-    case "$OSTYPE" in
-        darwin*) return 1 ;;
-        *)       return 0 ;;
-    esac
+    return 0   # Zeltro is Linux-only, and on Linux they always can.
 }
 
 ###############################################################################
