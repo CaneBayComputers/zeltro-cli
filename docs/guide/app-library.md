@@ -37,7 +37,7 @@ Most apps need to know their public URL (`APP_URL`, `ROOT_URL`, `NEXTAUTH_URL` a
 The IP is used, not a `localhost` port, because it works both from your browser on Linux and from other containers on every OS. Apps that check the hostname itself (Nextcloud and ownCloud trusted domains, Kimai, Readeck, ESPHome, Baby Buddy, Healthchecks) accept both the IP and the project name.
 
 {: .note }
-> The LAN address (`http://<this-machine>:<port>`) reaches the same container. But an app that redirects to its own URL, or accepts only that host, will send a LAN visitor to the container IP, which only this machine can reach. FreeScout, for example, answers the LAN address with *403 Untrusted Host*. On macOS and Windows, where the container IP isn't reachable from the host, these apps need their URL changed by hand to `http://localhost:<port>`.
+> The LAN address (`http://<this-machine>:<port>`) reaches the same container. But an app that redirects to its own URL, or accepts only that host, will send a LAN visitor to the container IP, which only this machine can reach. FreeScout, for example, answers the LAN address with *403 Untrusted Host*.
 
 A few apps have an address that is part of their permanent identity, so Zeltro leaves it as the project name:
 
