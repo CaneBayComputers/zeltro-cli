@@ -144,14 +144,9 @@ python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); sys.exit(0 if d["fi
 expect_code 6 "screenshot refused (empty capture)" env ZELTRO_GUI_SESSION=s1 python3 "$GUI" screenshot --path /blank
 grep -q "empty" "$T/err" && ok "refusal reason printed" || bad "stderr: $(cat "$T/err")"
 expect_code 2 "screenshot bad path" env ZELTRO_GUI_SESSION=s1 python3 "$GUI" screenshot --path pricing
-expect_code 0 "report" env ZELTRO_GUI_SESSION=s1 python3 "$GUI" report "$(head -c 300 /dev/zero | tr '\0' t)" --details "ran zeltro up; got exit 1"
-python3 - "$T/seen" <<'EOF' && ok "report args (title cut to 200)" || bad "report seen: $(grep report "$T/seen")"
-import json, sys
-r = [json.loads(l) for l in open(sys.argv[1]) if '"report"' in l][0]["args"]
-sys.exit(0 if len(r["title"]) == 200 and r["details"] == "ran zeltro up; got exit 1" else 1)
-EOF
-expect_code 2 "report needs a title" env ZELTRO_GUI_SESSION=s1 python3 "$GUI" report ""
-expect_code 3 "report outside an app session" python3 "$GUI" report "x"
+expect_code 0 "report is retired" python3 "$GUI" report "x" --details "y"
+grep -q "does not collect reports" "$T/out" && ok "report says where to report instead" || bad "report printed: $(cat "$T/out")"
+! grep -q '"report"' "$T/seen" 2>/dev/null && ok "report sends nothing to the app" || bad "report reached the app"
 
 expect_code 0 "settings" python3 "$GUI" settings ai --reason "add a key"
 expect_code 2 "settings bad tab" python3 "$GUI" settings nope

@@ -79,7 +79,6 @@ zeltro send <project>[@host] ... -- "message"   # --all for everyone else
 # The user, through the Zeltro app's window (only in a session the app started)
 zeltro gui preview [--path /page]                   # refresh what they see in the app
 zeltro gui screenshot [--path /page]                # PNG of the preview, to check your work
-zeltro gui report "<title>" --details "<what ran>"  # a bug in Zeltro itself
 zeltro gui secret <NAME> [--file .env]              # they enter a key; written to .env, never shown
 zeltro gui notify --level info|success|warning|danger "<title>" ["<message>"]
 zeltro gui open --project | <url>    zeltro gui settings <ai|remotes|github|...>
@@ -144,8 +143,7 @@ section it's in (`Inside: section#pricing`). That only works if the sections hav
   the preview in `.zeltro-uploads/` and prints its path; open it to look. It can't capture a page
   behind a login you don't have.
 - **When Zeltro itself misbehaves** (a `zeltro` command fails unexpectedly, the app's preview or
-  a `zeltro gui` action doesn't work), report it: `zeltro gui report "<short title>" --details
-  "<what you ran and what happened>"`. It's for Zeltro's bugs, not the project's. Never include
-  the user's code, file contents, secrets or personal data.
+  a `zeltro gui` action doesn't work), tell the user what you ran and what happened. They can
+  report it at https://github.com/CaneBayComputers/zeltro-gui/issues.
 
 Full reference for agents: `@@ZELTRO_DOCS@@`.
